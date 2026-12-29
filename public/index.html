@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WA Ad Bot — Dashboard</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">WA Ad Bot</div>
+          <div class="brand-sub">Baileys Studio</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="connect">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="6" height="6"/><rect x="15" y="3" width="6" height="6"/><rect x="3" y="15" width="6" height="6"/><path d="M15 15h2v2h-2zM19 15h2v2h-2zM15 19h2v2h-2zM19 19h2v2h-2z"/></svg>
+          <span>Connect</span>
+        </button>
+        <button class="nav-item" data-view="composer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <span>Ad Composer</span>
+        </button>
+        <button class="nav-item" data-view="groups">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Groups</span>
+          <span class="nav-badge" id="navGroupsCount">0</span>
+        </button>
+        <button class="nav-item hidden" data-view="scheduler" id="navSchedulerBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Scheduler</span>
+          <span class="nav-badge green" id="navSchedulesCount">0</span>
+        </button>
+        <button class="nav-item" data-view="presence">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Presence</span>
+          <span class="nav-badge green" id="navOnlineCount">0</span>
+        </button>
+        <button class="nav-item" data-view="leads">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Leads</span>
+          <span class="nav-badge green" id="navLeadsCount">0</span>
+        </button>
+        <button class="nav-item" data-view="optouts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+          <span>Opt-Out</span>
+          <span class="nav-badge" id="navOptOutsCount">0</span>
+        </button>
+
+        <div class="nav-section-label">Custom</div>
+        <button class="nav-item" data-view="custom-contacts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+          <span>Add Contacts</span>
+          <span class="nav-badge" id="navCustomCount">0</span>
+        </button>
+        <button class="nav-item" data-view="custom-presence">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Presence</span>
+          <span class="nav-badge green" id="navCustomOnlineCount">0</span>
+        </button>
+        <button class="nav-item" data-view="custom-leads">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Leads</span>
+          <span class="nav-badge green" id="navCustomLeadsCount">0</span>
+        </button>
+        <button class="nav-item" data-view="custom-optouts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+          <span>Opt-Out</span>
+          <span class="nav-badge" id="navCustomOptOutsCount">0</span>
+        </button>
+
+        <div class="nav-section-label">System</div>
+        <button class="nav-item" data-view="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+        <button class="nav-item" data-view="logs">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          <span>Activity Logs</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-card">
+          <div class="status-dot" id="sidebarStatusDot"></div>
+          <div class="status-info">
+            <div class="status-label" id="sidebarStatusLabel">Disconnected</div>
+            <div class="status-sub" id="sidebarStatusSub">Not linked</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 id="pageTitle">Dashboard</h1>
+            <p class="page-sub" id="pageSub">Overview of your WhatsApp group &amp; presence campaigns</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="pill" id="activeHoursPill">Checking schedule...</span>
+          <button class="btn btn-primary" id="btnQuickConnect">Connect Bot</button>
+          <button class="btn btn-danger hidden" id="btnQuickStop">Stop Bot</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- DASHBOARD VIEW -->
+        <section class="view active" id="view-dashboard">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Participating Groups</div>
+              <div class="kpi-value" id="kpiGroups">0</div>
+              <div class="kpi-sub"><span id="kpiEnabledGroups">0</span> enabled for Mode A</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Group Posts Today</div>
+              <div class="kpi-value" id="kpiPostsToday">0</div>
+              <div class="kpi-sub">Cap: <span id="kpiDailyCap">20</span> / group</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">DMs Sent Today</div>
+              <div class="kpi-value" id="kpiDmsToday">0</div>
+              <div class="kpi-sub">Global cap: <span id="kpiMaxDms">200</span> / day</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Online Tracked Users</div>
+              <div class="kpi-value accent" id="kpiOnlineUsers">0</div>
+              <div class="kpi-sub">of <span id="kpiTrackedUsers">0</span> total tracked</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <!-- Quick Status & Actions -->
+            <div class="card">
+              <div class="card-header">
+                <h3>Bot Status &amp; Modes</h3>
+                <span class="pill" id="dashStatusPill">Disconnected</span>
+              </div>
+              <div class="mode-row">
+                <div>
+                  <div class="mode-title">Mode A — Group Posting</div>
+                  <div class="mode-desc">Posts your ad to enabled groups every <strong id="dashGroupInterval">60</strong> min</div>
+                </div>
+                <label class="inline-switch-label" title="Toggle Mode A (Group Posting)">
+                  <span class="pill" id="modeAPill">OFF</span>
+                  <span class="switch">
+                    <input type="checkbox" id="dashModeAToggle" />
+                    <span class="slider"></span>
+                  </span>
+                </label>
+              </div>
+              <div class="mode-row">
+                <div>
+                  <div class="mode-title">Mode B — Presence Targeting</div>
+                  <div class="mode-desc">Sweeps members every <strong id="dashPresencePoll">5</strong> min &amp; DMs on coming online</div>
+                </div>
+                <label class="inline-switch-label" title="Toggle Mode B (Presence Targeting)">
+                  <span class="pill" id="modeBPill">OFF</span>
+                  <span class="switch">
+                    <input type="checkbox" id="dashModeBToggle" />
+                    <span class="slider"></span>
+                  </span>
+                </label>
+              </div>
+              <div class="btn-row mt-16">
+                <button class="btn btn-primary" data-goto="connect">Open Connect</button>
+                <button class="btn btn-secondary" data-goto="composer">Edit Ad</button>
+                <button class="btn btn-secondary" id="btnResetCounters">Reset Today's Counters</button>
+              </div>
+            </div>
+
+            <!-- Live Ad Preview -->
+            <div class="card">
+              <div class="card-header">
+                <h3>Active Ad Preview</h3>
+                <button class="btn btn-ghost btn-sm" data-goto="composer">Customize →</button>
+              </div>
+              <div class="wa-preview-box">
+                <div class="wa-bubble">
+                  <img id="dashPreviewImg" class="wa-bubble-img hidden" alt="Ad preview" />
+                  <div class="wa-bubble-text" id="dashPreviewText"></div>
+                  <div class="wa-bubble-meta">12:00 PM ✓✓</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card mt-20">
+            <div class="card-header">
+              <h3>Recent Activity</h3>
+              <button class="btn btn-ghost btn-sm" data-goto="logs">View All Logs →</button>
+            </div>
+            <div class="log-list compact" id="dashRecentLogs">
+              <div class="empty-state-sm">No activity yet. Connect your WhatsApp account to begin.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CONNECT VIEW -->
+        <section class="view" id="view-connect">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h3>Link with QR Code</h3>
+                <span class="pill" id="connectStatusPill">Disconnected</span>
+              </div>
+              <p class="muted">Use a spare WhatsApp number. Open WhatsApp → Linked Devices → Link a Device, then scan the QR code below.</p>
+
+              <div class="qr-stage" id="qrStage">
+                <div class="qr-placeholder" id="qrPlaceholder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="6" height="6"/><rect x="15" y="3" width="6" height="6"/><rect x="3" y="15" width="6" height="6"/><path d="M15 15h6v6h-6z"/></svg>
+                  <p id="qrPlaceholderText">Click "Generate QR / Start" to connect</p>
+                </div>
+                <img id="qrImage" class="qr-image hidden" alt="WhatsApp QR Code" />
+              </div>
+
+              <div class="btn-row center mt-16">
+                <button class="btn btn-primary" id="btnStartBot">Generate QR / Start</button>
+                <button class="btn btn-secondary hidden" id="btnStopBot">Disconnect</button>
+                <button class="btn btn-danger hidden" id="btnLogoutBot">Logout &amp; Clear Session</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Link with Pairing Code</h3>
+              </div>
+              <p class="muted">Prefer not to scan a QR code? Enter your WhatsApp number with country code (no <code>+</code> or spaces) to get an 8-digit pairing code.</p>
+
+              <div class="form-group mt-16">
+                <label for="pairPhoneInput">Phone Number (with country code)</label>
+                <input type="text" id="pairPhoneInput" placeholder="e.g. 919999999999" />
+              </div>
+              <button class="btn btn-primary w-full" id="btnRequestPair">Get Pairing Code</button>
+
+              <div class="pairing-box hidden" id="pairingCodeBox">
+                <div class="pairing-label">Your WhatsApp Pairing Code</div>
+                <div class="pairing-code" id="pairingCodeValue">---- ----</div>
+                <div class="pairing-hint">WhatsApp → Linked Devices → Link with phone number instead</div>
+              </div>
+
+              <div class="info-box mt-20">
+                <strong>Safety Tips (Ban Prevention)</strong>
+                <ul>
+                  <li>Always warm up a spare number with few groups on day 1.</li>
+                  <li>Keep active hours realistic and use random jitter before posts.</li>
+                  <li>Fresh numbers can mainly DM warm users who interacted first.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- AD COMPOSER VIEW -->
+        <section class="view" id="view-composer">
+          <!-- Multi-template & Rotation card temporarily hidden (kept in code for later) -->
+          <div class="card mb-20 hidden" id="multiTemplateCard">
+            <div class="card-header">
+              <div>
+                <h3>Ad Templates &amp; Rotation</h3>
+                <p class="muted small">Create multiple ad variations to rotate automatically and reduce ban risk.</p>
+              </div>
+              <div class="btn-row">
+                <label class="inline-switch-label">
+                  <span class="small muted">Rotate Ads</span>
+                  <span class="switch">
+                    <input type="checkbox" id="rotateAdsToggle" />
+                    <span class="slider"></span>
+                  </span>
+                </label>
+                <select id="rotateModeSelect" class="input-sm">
+                  <option value="round-robin">Round-Robin</option>
+                  <option value="random">Random</option>
+                </select>
+                <button type="button" class="btn btn-primary btn-sm" id="btnAddTemplate">+ New Template</button>
+              </div>
+            </div>
+            <div class="template-list" id="templateList"></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h3>Ad Creative</h3>
+                <button type="button" class="btn btn-danger btn-sm hidden" id="btnDeleteTemplate">Delete</button>
+              </div>
+
+              <div class="form-group">
+                <label for="tplNameInput">Ad Name</label>
+                <input type="text" id="tplNameInput" placeholder="e.g. Main Sale Ad" />
+              </div>
+
+              <div class="form-group">
+                <label for="adTextInput">Ad Message Text</label>
+                <div class="format-toolbar">
+                  <button type="button" class="fmt-btn" data-wrap="*" title="Bold"><b>B</b></button>
+                  <button type="button" class="fmt-btn" data-wrap="_" title="Italic"><i>I</i></button>
+                  <button type="button" class="fmt-btn" data-wrap="~" title="Strikethrough"><s>S</s></button>
+                  <button type="button" class="fmt-btn" data-wrap="`" title="Monospace">&lt;/&gt;</button>
+                </div>
+                <textarea id="adTextInput" rows="7" placeholder="Write your WhatsApp ad message here..."></textarea>
+                <div class="hint">Supports WhatsApp formatting: <code>*bold*</code>, <code>_italic_</code>, <code>~strike~</code>, <code>`code`</code>.</div>
+              </div>
+
+              <div class="form-group">
+                <label>Optional Ad Image</label>
+                <div class="upload-row">
+                  <input type="file" id="adImageFile" accept="image/*" class="hidden" />
+                  <button type="button" class="btn btn-secondary" id="btnChooseImage">Upload Image</button>
+                  <button type="button" class="btn btn-ghost" id="btnRemoveImage">Remove Image</button>
+                  <span class="muted small" id="adImageLabel">No image attached</span>
+                </div>
+                <div class="hint mt-6">
+                  <strong>Recommended size &amp; ratio:</strong> <code>1080×1080 px (1:1 Square)</code> • Portrait <code>1080×1350 (4:5)</code> • Banner <code>1200×628 (1.91:1)</code> • JPG/PNG/WebP/GIF • Max 10 MB
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="tplLinkUrlInput">Hyperlink / URL <span class="muted small">(optional)</span></label>
+                <input type="url" id="tplLinkUrlInput" placeholder="https://example.com/offer" />
+                <div class="hint">WhatsApp does not support clickable images directly — when set, this link is appended cleanly as a clickable URL in the image caption (or message).</div>
+              </div>
+
+              <div class="form-group">
+                <div class="mode-row" style="margin-bottom:8px;">
+                  <div>
+                    <div class="mode-title">Opt-In / Opt-Out Footer in Ad</div>
+                    <div class="mode-desc">Show/hide unsubscribe line inside outgoing ads &amp; preview</div>
+                  </div>
+                  <label class="inline-switch-label">
+                    <span class="pill" id="optOutFooterPill">OFF</span>
+                    <span class="switch">
+                      <input type="checkbox" id="includeOptOutFooterToggle" />
+                      <span class="slider"></span>
+                    </span>
+                  </label>
+                </div>
+                <input type="text" id="optOutFooterTextInput" placeholder="_Reply STOP to unsubscribe_" />
+              </div>
+
+              <div class="btn-row mt-16">
+                <button class="btn btn-primary" id="btnSaveAd">Save Template</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Live WhatsApp Preview</h3>
+              </div>
+              <div class="wa-preview-box large">
+                <div class="wa-chat-header">
+                  <div class="wa-avatar">W</div>
+                  <div>
+                    <div class="wa-chat-name">Your Business Group</div>
+                    <div class="wa-chat-status">preview • live</div>
+                  </div>
+                </div>
+                <div class="wa-chat-body">
+                  <div class="wa-bubble">
+                    <img id="composerPreviewImg" class="wa-bubble-img hidden" alt="Ad preview" />
+                    <div class="wa-bubble-text" id="composerPreviewText"></div>
+                    <div class="wa-bubble-meta">12:00 PM ✓✓</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- GROUPS VIEW -->
+        <section class="view" id="view-groups">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>WhatsApp Groups (Mode A)</h3>
+                <p class="muted small">Toggle which groups receive scheduled ads, or trigger a manual post.</p>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-secondary" id="btnRefreshGroups">Refresh Groups</button>
+                <button class="btn btn-primary" id="btnSendAllGroups">Send Ad to All Enabled</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Auto-Post</th>
+                    <th>Group Name</th>
+                    <th>Members</th>
+                    <th>Posts Today</th>
+                    <th class="text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="groupsTableBody">
+                  <tr>
+                    <td colspan="5" class="empty-cell">No groups loaded. Connect WhatsApp and click Refresh Groups.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SCHEDULER VIEW -->
+        <section class="view" id="view-scheduler">
+          <div class="card mb-20">
+            <div class="card-header">
+              <div>
+                <h3>Create Scheduled Ad Campaign</h3>
+                <p class="muted small">Pick a specific ad variant (or rotate all), choose target groups, and set exact time &amp; days.</p>
+              </div>
+            </div>
+            <form id="scheduleForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="schNameInput">Schedule Name</label>
+                  <input type="text" id="schNameInput" placeholder="e.g. Morning Sale Post" required />
+                </div>
+                <div class="form-group">
+                  <label for="schTimeInput">Send Time (24-hour)</label>
+                  <input type="time" id="schTimeInput" value="10:00" required />
+                </div>
+                <div class="form-group">
+                  <label for="schTemplateSelect">Ad Variant to Send</label>
+                  <select id="schTemplateSelect">
+                    <option value="rotate">Rotate (all enabled variants)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Days of Week</label>
+                  <div class="day-pills" id="schDayPills">
+                    <button type="button" class="day-pill active" data-day="1">Mon</button>
+                    <button type="button" class="day-pill active" data-day="2">Tue</button>
+                    <button type="button" class="day-pill active" data-day="3">Wed</button>
+                    <button type="button" class="day-pill active" data-day="4">Thu</button>
+                    <button type="button" class="day-pill active" data-day="5">Fri</button>
+                    <button type="button" class="day-pill active" data-day="6">Sat</button>
+                    <button type="button" class="day-pill active" data-day="0">Sun</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group mt-16">
+                <div class="card-header" style="margin-bottom:8px;">
+                  <label style="margin:0;">Target Groups</label>
+                  <div class="btn-row">
+                    <button type="button" class="btn btn-ghost btn-sm" id="btnSchSelectAllGroups">Select All</button>
+                    <button type="button" class="btn btn-ghost btn-sm" id="btnSchClearGroups">Clear</button>
+                  </div>
+                </div>
+                <div class="group-check-grid" id="schGroupChecklist">
+                  <span class="muted small">Connect WhatsApp to load groups.</span>
+                </div>
+              </div>
+
+              <div class="btn-row mt-16">
+                <button type="submit" class="btn btn-primary">Add Schedule</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Saved Schedules</h3>
+                <p class="muted small">Checked every 30 seconds while connected. Respects daily cap, delete-previous-ad, and auto-pin settings.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>On/Off</th>
+                    <th>Name</th>
+                    <th>Time &amp; Days</th>
+                    <th>Ad Variant</th>
+                    <th>Target Groups</th>
+                    <th>Last Run</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="schedulesTableBody">
+                  <tr>
+                    <td colspan="7" class="empty-cell">No schedules yet. Create one above.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PRESENCE VIEW -->
+        <section class="view" id="view-presence">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Presence Tracker (Mode B)</h3>
+                <p class="muted small">Pre-loads all group members as offline/waiting and flips them online live when WhatsApp reports it. <span id="lastSweepLabel"></span></p>
+              </div>
+              <div class="btn-row">
+                <label class="inline-switch-label" title="Toggle sending DMs automatically when a member comes online">
+                  <span class="small muted">Auto-DM on Online</span>
+                  <span class="switch">
+                    <input type="checkbox" id="presenceAutoDmToggle" />
+                    <span class="slider"></span>
+                  </span>
+                </label>
+                <button class="btn btn-secondary btn-sm" id="btnFetchBusiness">Fetch Business Names</button>
+                <button class="btn btn-secondary btn-sm" id="btnExportCsv">Export CSV</button>
+                <button class="btn btn-primary" id="btnRunSweep">Run Sweep Now</button>
+              </div>
+            </div>
+
+            <div class="presence-toolbar">
+              <div class="filter-tabs" id="presenceStatusTabs">
+                <button type="button" class="filter-tab active" data-status-filter="all">All <span id="cntAll">0</span></button>
+                <button type="button" class="filter-tab" data-status-filter="online">Online <span id="cntOnline">0</span></button>
+                <button type="button" class="filter-tab" data-status-filter="offline">Offline / Waiting <span id="cntOffline">0</span></button>
+              </div>
+              <div class="btn-row">
+                <select id="presenceGroupFilter" class="input-sm">
+                  <option value="all">All Groups</option>
+                </select>
+                <input type="text" id="presenceSearch" class="input-sm" placeholder="Filter phone..." />
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Status</th>
+                    <th>Phone / User ID</th>
+                    <th>Groups</th>
+                    <th>Last Seen</th>
+                    <th>Last DM Sent</th>
+                    <th>Cooldown</th>
+                  </tr>
+                </thead>
+                <tbody id="presenceTableBody">
+                  <tr>
+                    <td colspan="6" class="empty-cell">No group members loaded yet. Connect WhatsApp to pre-load members.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- LEADS VIEW -->
+        <section class="view" id="view-leads">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Warm Leads Inbox</h3>
+                <p class="muted small">Captures incoming replies matching your lead keywords from DMs and groups.</p>
+              </div>
+              <div class="btn-row">
+                <select id="leadsStatusFilter" class="input-sm">
+                  <option value="all">All Statuses</option>
+                  <option value="new">New</option>
+                  <option value="contacted">Contacted</option>
+                  <option value="closed">Closed</option>
+                </select>
+                <button class="btn btn-danger btn-sm" id="btnClearLeads">Clear All</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Status</th>
+                    <th>Contact</th>
+                    <th>Source / Keyword</th>
+                    <th>Message</th>
+                    <th>Time</th>
+                    <th class="text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="leadsTableBody">
+                  <tr>
+                    <td colspan="6" class="empty-cell">No warm leads captured yet. Configure keywords in Settings.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- OPT-OUT VIEW -->
+        <section class="view" id="view-optouts">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Opt-Out / Do-Not-Message List</h3>
+                <p class="muted small">Users who reply <code>STOP</code> (or added manually) are automatically skipped in DMs and auto-replies.</p>
+              </div>
+            </div>
+            <div class="btn-row mb-16">
+              <input type="text" id="optOutPhoneInput" placeholder="Add phone with country code (e.g. 919999999999)" style="min-width:260px;" />
+              <input type="text" id="optOutReasonInput" placeholder="Reason (optional)" />
+              <button class="btn btn-primary" id="btnAddOptOut">Add to Opt-Out</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Phone / JID</th>
+                    <th>Reason</th>
+                    <th>Added</th>
+                    <th class="text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="optOutsTableBody">
+                  <tr>
+                    <td colspan="4" class="empty-cell">No opted-out contacts yet.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- CUSTOM: ADD CONTACTS VIEW -->
+        <section class="view" id="view-custom-contacts">
+          <div class="grid-2 mb-20">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Upload Excel / CSV Contacts</h3>
+                  <p class="muted small">Upload <code>.xlsx</code>, <code>.xls</code>, or <code>.csv</code> with <code>Name</code> &amp; <code>Phone</code> columns (country code included, e.g. <code>919876543210</code>).</p>
+                </div>
+              </div>
+              <div class="upload-row">
+                <input type="file" id="customContactsFile" accept=".xlsx,.xls,.csv" class="hidden" />
+                <button type="button" class="btn btn-primary" id="btnUploadCustomFile">Upload Excel / CSV</button>
+                <span class="muted small" id="customImportStatus">Max file size: 5 MB</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Add Single Contact</h3>
+              </div>
+              <form id="customContactForm" class="btn-row">
+                <input type="text" id="ccNameInput" placeholder="Name (optional)" style="flex:1;min-width:120px;" />
+                <input type="text" id="ccPhoneInput" placeholder="Phone (e.g. 919999999999)" style="flex:1;min-width:160px;" required />
+                <button type="submit" class="btn btn-secondary">Add</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Custom Contact List</h3>
+                <p class="muted small">Toggle which contacts receive ads. <span id="customBatchHint">Batch limit &amp; interval apply from Settings.</span></p>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-ghost btn-sm" id="btnCustomSelectAll">Select All</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btnCustomClearSelect">Deselect All</button>
+                <button type="button" class="btn btn-danger btn-sm" id="btnClearCustomContacts">Clear List</button>
+                <button type="button" class="btn btn-primary" id="btnSendAllCustom">Send Ad to Selected</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Select</th>
+                    <th>Contact</th>
+                    <th>Status</th>
+                    <th>Sent Today</th>
+                    <th>Last Sent</th>
+                    <th class="text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="customContactsTableBody">
+                  <tr>
+                    <td colspan="6" class="empty-cell">No custom contacts yet. Upload an Excel/CSV file or add one above.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- CUSTOM: PRESENCE VIEW -->
+        <section class="view" id="view-custom-presence">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Custom Contacts — Presence</h3>
+                <p class="muted small">Monitor Online / Offline / Waiting status for your uploaded contacts.</p>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-secondary btn-sm" id="btnExportCustomCsv">Export CSV</button>
+                <button type="button" class="btn btn-primary" id="btnRunCustomSweep">Run Sweep Now</button>
+              </div>
+            </div>
+            <div class="presence-toolbar">
+              <div class="filter-tabs" id="customPresenceStatusTabs">
+                <button type="button" class="filter-tab active" data-custom-status="all">All <span id="ccCntAll">0</span></button>
+                <button type="button" class="filter-tab" data-custom-status="online">Online <span id="ccCntOnline">0</span></button>
+                <button type="button" class="filter-tab" data-custom-status="offline">Offline / Waiting <span id="ccCntOffline">0</span></button>
+              </div>
+              <input type="text" id="customPresenceSearch" class="input-sm" placeholder="Filter name or phone..." />
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Status</th>
+                    <th>Contact</th>
+                    <th>Last Seen</th>
+                    <th>Last Sent</th>
+                    <th>Opt-Out</th>
+                  </tr>
+                </thead>
+                <tbody id="customPresenceTableBody">
+                  <tr>
+                    <td colspan="5" class="empty-cell">No custom contacts loaded.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- CUSTOM: LEADS VIEW -->
+        <section class="view" id="view-custom-leads">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Custom Contacts — Warm Leads</h3>
+                <p class="muted small">Replies matching your lead keywords from uploaded custom contacts.</p>
+              </div>
+              <select id="customLeadsStatusFilter" class="input-sm">
+                <option value="all">All Statuses</option>
+                <option value="new">New</option>
+                <option value="contacted">Contacted</option>
+                <option value="closed">Closed</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Status</th>
+                    <th>Contact</th>
+                    <th>Keyword</th>
+                    <th>Message</th>
+                    <th>Time</th>
+                    <th class="text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="customLeadsTableBody">
+                  <tr>
+                    <td colspan="6" class="empty-cell">No leads from custom contacts yet.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- CUSTOM: OPT-OUT VIEW -->
+        <section class="view" id="view-custom-optouts">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Custom Contacts — Opt-Out List</h3>
+                <p class="muted small">Custom contacts who replied <code>STOP</code> or were opted out manually (synced with the global opt-out list).</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Contact</th>
+                    <th>Reason</th>
+                    <th>Added</th>
+                    <th class="text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="customOptOutsTableBody">
+                  <tr>
+                    <td colspan="4" class="empty-cell">No opted-out custom contacts yet.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SETTINGS VIEW -->
+        <section class="view" id="view-settings">
+          <div class="card mb-20">
+            <div class="card-header">
+              <div>
+                <h3>Anti-Spam Guide &amp; One-Click Safe Presets</h3>
+                <p class="muted small">Apply a recommended preset below (then click <strong>Save Settings</strong>), or adjust manually using the table.</p>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-secondary btn-sm" id="btnPresetFresh">Fresh Number (Safest)</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnPresetWarm">Warmed-Up (Balanced)</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btnPresetCombo">A + B Safe Combo</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table compact-table">
+                <thead>
+                  <tr>
+                    <th>Setting</th>
+                    <th>Fresh Number (Week 1)</th>
+                    <th>Warmed-Up Number</th>
+                    <th>Why It Matters</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Mode A Interval &amp; Daily Cap</strong></td>
+                    <td><code>240 min</code> • <code>2–3 / group / day</code></td>
+                    <td><code>180 min</code> • <code>4–5 / group / day</code></td>
+                    <td class="small muted">Prevents spammy repeats &amp; admin kicks</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Mode A Jitter &amp; Batch</strong></td>
+                    <td><code>120s</code> jitter • batch <code>3</code> • gap <code>30s</code></td>
+                    <td><code>90s</code> jitter • batch <code>5</code> • gap <code>25s</code></td>
+                    <td class="small muted">Makes posting look human, not scheduled</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Mode B Max DMs/Day (global)</strong></td>
+                    <td><code>10 – 20</code> <em>(counts B + Custom!)</em></td>
+                    <td><code>30 – 60</code> <em>(counts B + Custom!)</em></td>
+                    <td class="small muted">Shared cap across Mode B &amp; Custom Contacts</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Mode B Cooldown &amp; Gap</strong></td>
+                    <td><code>1440 min</code> (24h) • <code>45–60s</code> gap</td>
+                    <td><code>1440 min</code> (24h) • <code>25–35s</code> gap</td>
+                    <td class="small muted">Never bursts or DMs same person twice/day</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Mode B Sweep Interval</strong></td>
+                    <td><code>20 – 30 min</code></td>
+                    <td><code>15 – 20 min</code></td>
+                    <td class="small muted">Avoids flooding WhatsApp for big groups (700+)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Custom Contacts Batch &amp; Gap</strong></td>
+                    <td>batch <code>10</code> • gap <code>45s</code></td>
+                    <td>batch <code>20</code> • gap <code>30s</code></td>
+                    <td class="small muted">Sends slowly in small chunks instead of blasting</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="info-box mt-16">
+              <strong>Mode Impact Summary</strong>
+              <ul>
+                <li><strong>Mode A only (Groups):</strong> Lowest ban risk, high reach. Sends <code>0</code> individual DMs.</li>
+                <li><strong>Mode B only (Auto-DM):</strong> Higher ban risk if messaging cold strangers who click <em>Report / Block</em>.</li>
+                <li><strong>Both A + B ON:</strong> Highest reach, highest report risk if limits are too high — someone may see your ad in the group <em>and</em> get a private DM. <strong>Safest combo:</strong> run Mode A ON + Mode B ON with <strong>Auto-DM OFF (Monitor Only)</strong>, and let interested members message you first (auto-captured in <strong>Leads</strong>).</li>
+                <li><strong>Always keep ON:</strong> <em>Delete previous ad before reposting</em> (cleaner groups) and <em>Opt-Out (<code>STOP</code>)</em> keywords (skips annoyed contacts everywhere).</li>
+              </ul>
+            </div>
+          </div>
+
+          <form id="settingsForm">
+            <div class="grid-2">
+              <!-- Mode A Settings -->
+              <div class="card">
+                <div class="card-header">
+                  <h3>Mode A — Group Posting</h3>
+                  <label class="switch">
+                    <input type="checkbox" id="cfgPostToGroups" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="cfgGroupInterval">Interval (minutes)</label>
+                    <input type="number" id="cfgGroupInterval" min="1" />
+                  </div>
+                  <div class="form-group">
+                    <label for="cfgJitter">Random Jitter (seconds)</label>
+                    <input type="number" id="cfgJitter" min="0" />
+                  </div>
+                  <div class="form-group">
+                    <label for="cfgDailyCap">Daily Cap per Group</label>
+                    <input type="number" id="cfgDailyCap" min="1" />
+                  </div>
+                  <div class="form-group">
+                    <label for="cfgGroupMaxBatch">Batch Threshold (max groups/run) <span class="muted small">(ideal: 3–10)</span></label>
+                    <input type="number" id="cfgGroupMaxBatch" min="1" max="100" />
+                  </div>
+                  <div class="form-group">
+                    <label for="cfgGroupSendGap">Gap Between Each Group (sec) <span class="muted small">(ideal: 15–45 sec)</span></label>
+                    <input type="number" id="cfgGroupSendGap" min="1" max="600" />
+                  </div>
+                  <div class="form-group">
+                    <label for="cfgActiveStart">Active Start Hour (0–23)</label>
+                    <input type="number" id="cfgActiveStart" min="0" max="23" />
+                  </div>
+                  <div class="form-group">
+                    <label for="cfgActiveEnd">Active End Hour (1–24)</label>
+                    <input type="number" id="cfgActiveEnd" min="1" max="24" />
+                  </div>
+                  <div class="form-group">
+                    <label for="cfgPinDuration">Auto-Pin Duration</label>
+                    <select id="cfgPinDuration">
+                      <option value="86400">24 Hours</option>
+                      <option value="604800">7 Days</option>
+                      <option value="2592000">30 Days</option>
+                    </select>
+                  </div>
+                  <div class="form-group checkbox-group" style="grid-column: span 2;">
+                    <label class="checkbox-label" style="margin-top:4px;">
+                      <input type="checkbox" id="cfgSkipWeekend" />
+                      <span>Skip Weekends (Sat &amp; Sun)</span>
+                    </label>
+                    <label class="checkbox-label" style="margin-top:6px;">
+                      <input type="checkbox" id="cfgDeletePreviousAd" />
+                      <span>Delete previous ad before reposting (keeps group clean)</span>
+                    </label>
+                    <label class="checkbox-label" style="margin-top:6px;">
+                      <input type="checkbox" id="cfgAutoPinAds" />
+                      <span>Auto-pin posted ad to top (requires admin permission)</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mode B Settings -->
+              <div class="card">
+                <div class="card-header">
+                  <h3>Mode B — Presence Targeting</h3>
+                  <label class="switch">
+                    <input type="checkbox" id="cfgTrackPresence" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="cfgDmCooldown">DM Cooldown (minutes)</label>
+                    <input type="number" id="cfgDmCooldown" min="1" />
+                  </div>
+                  <div class="form-group">
+                    <label for="cfgPresencePoll">Sweep Interval (minutes)</label>
+                    <input type="number" id="cfgPresencePoll" min="1" />
+                  </div>
+                  <div class="form-group">
+                    <label for="cfgSubscribeBatch">Subscribe Batch Size</label>
+                    <input type="number" id="cfgSubscribeBatch" min="1" />
+                  </div>
+                  <div class="form-group">
+                    <label for="cfgMaxDms">Max DMs Per Day (global)</label>
+                    <input type="number" id="cfgMaxDms" min="1" />
+                  </div>
+                  <div class="form-group">
+                    <label for="cfgDmSendGap">Gap Between Each DM (sec) <span class="muted small">(ideal: 20–60 sec)</span></label>
+                    <input type="number" id="cfgDmSendGap" min="1" max="600" />
+                  </div>
+                  <div class="form-group">
+                    <label for="cfgDmMaxBatch">DM Queue Threshold (max at once) <span class="muted small">(ideal: 10–25)</span></label>
+                    <input type="number" id="cfgDmMaxBatch" min="1" max="500" />
+                  </div>
+                  <div class="form-group">
+                    <label for="cfgMaxQrCount">Max QR Attempts (timeout)</label>
+                    <input type="number" id="cfgMaxQrCount" min="1" max="20" />
+                  </div>
+                  <div class="form-group checkbox-group" style="grid-column: span 2;">
+                    <label class="checkbox-label" style="margin-top: 6px;">
+                      <input type="checkbox" id="cfgAutoDMOnOnline" />
+                      <span>Auto-DM members when they come online (turn off to monitor status only)</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card mt-20">
+              <div class="card-header">
+                <h3>Custom Contacts — Batch Threshold &amp; DM Interval</h3>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="cfgCustomBatchSize">Max Contacts Per Batch Send <span class="muted small">(ideal: 10–25 at a time)</span></label>
+                  <input type="number" id="cfgCustomBatchSize" min="1" max="500" />
+                </div>
+                <div class="form-group">
+                  <label for="cfgCustomSendGap">Interval Between Each DM (sec) <span class="muted small">(ideal: 20–60 sec)</span></label>
+                  <input type="number" id="cfgCustomSendGap" min="1" max="600" />
+                </div>
+              </div>
+            </div>
+
+            <div class="card mt-20">
+              <div class="card-header">
+                <h3>Leads, Auto-Reply &amp; Opt-Out Rules</h3>
+                <label class="inline-switch-label">
+                  <span class="small muted">Auto-Reply</span>
+                  <span class="switch">
+                    <input type="checkbox" id="cfgAutoReplyEnabled" />
+                    <span class="slider"></span>
+                  </span>
+                </label>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="cfgLeadKeywords">Lead Keywords (comma-separated)</label>
+                  <input type="text" id="cfgLeadKeywords" placeholder="price, details, interested, buy" />
+                </div>
+                <div class="form-group">
+                  <label for="cfgOptOutKeywords">Opt-Out Keywords (comma-separated)</label>
+                  <input type="text" id="cfgOptOutKeywords" placeholder="stop, unsubscribe, remove" />
+                </div>
+                <div class="form-group">
+                  <label for="cfgAutoReplyCooldown">Auto-Reply Cooldown (minutes)</label>
+                  <input type="number" id="cfgAutoReplyCooldown" min="1" />
+                </div>
+                <div class="form-group" style="grid-column: span 2;">
+                  <label for="cfgAutoReplyText">Auto-Reply Message</label>
+                  <textarea id="cfgAutoReplyText" rows="3" placeholder="Thanks for reaching out! We'll reply shortly."></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="card mt-20">
+              <div class="card-actions-bar">
+                <span class="muted small">Changes are saved to <code>config.json</code> and applied immediately.</span>
+                <button type="submit" class="btn btn-primary">Save Settings</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- LOGS VIEW -->
+        <section class="view" id="view-logs">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Live Activity Logs</h3>
+                <p class="muted small">Real-time events from the WhatsApp bot engine.</p>
+              </div>
+              <div class="btn-row">
+                <select id="logLevelFilter" class="input-sm">
+                  <option value="all">All Levels</option>
+                  <option value="success">Success</option>
+                  <option value="info">Info</option>
+                  <option value="warn">Warnings</option>
+                  <option value="error">Errors</option>
+                </select>
+                <button class="btn btn-secondary" id="btnClearLogs">Clear Logs</button>
+              </div>
+            </div>
+            <div class="log-list" id="fullLogsList">
+              <div class="empty-state-sm">No logs recorded yet.</div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

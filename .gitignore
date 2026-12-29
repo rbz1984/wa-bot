@@ -1,0 +1,10 @@
+node_modules/
+wa-auth/
+uploads/
+state.json
+presence.json
+config.json
+leads.json
+optouts.json
+custom-contacts.json
+.env
