@@ -16,7 +16,11 @@ const HOST =
     : '127.0.0.1');
 const DASHBOARD_USER = process.env.DASHBOARD_USER || 'admin';
 const DASHBOARD_PASS = process.env.DASHBOARD_PASS || '';
-const PUBLIC_ORIGIN = (process.env.PUBLIC_ORIGIN || '').trim().replace(/\/+$/, '');
+const PUBLIC_ORIGIN = (
+  process.env.PUBLIC_ORIGIN ||
+  process.env.RENDER_EXTERNAL_URL ||
+  ''
+).trim().replace(/\/+$/, '');
 const UPLOADS_DIR = path.join(__dirname, 'uploads');
 if (!fs.existsSync(UPLOADS_DIR)) fs.mkdirSync(UPLOADS_DIR, { recursive: true });
 
@@ -44,12 +48,15 @@ function isAuthorizedHeader(authHeader) {
   }
 }
 
-function isAllowedOrigin(origin) {
+function isAllowedOrigin(origin, req = null) {
   if (!origin) return true; // same-origin / non-browser CLI clients
   try {
     const cleanOrigin = origin.trim().replace(/\/+$/, '');
     if (PUBLIC_ORIGIN && cleanOrigin === PUBLIC_ORIGIN) return true;
     const url = new URL(origin);
+    // Allow exact same-origin host (works automatically on Render / Railway / custom domains)
+    const reqHost = req?.headers?.['x-forwarded-host'] || req?.headers?.host;
+    if (reqHost && url.host === String(reqHost).split(',')[0].trim()) return true;
     const allowedHosts = new Set(['localhost', '127.0.0.1', '[::1]']);
     return allowedHosts.has(url.hostname) && String(url.port || (url.protocol === 'https:' ? '443' : '80')) === String(PORT);
   } catch {
@@ -62,7 +69,7 @@ app.disable('x-powered-by');
 const server = http.createServer(app);
 const io = new Server(server, {
   allowRequest: (req, callback) => {
-    if (!isAllowedOrigin(req.headers.origin)) {
+    if (!isAllowedOrigin(req.headers.origin, req)) {
       return callback('Forbidden origin', false);
     }
     if (!isAuthorizedHeader(req.headers.authorization)) {
@@ -98,7 +105,7 @@ app.use((_req, res, next) => {
 app.use('/api', (req, res, next) => {
   if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method)) {
     const origin = req.headers.origin;
-    if (origin && !isAllowedOrigin(origin)) {
+    if (origin && !isAllowedOrigin(origin, req)) {
       return res.status(403).json({ ok: false, error: 'Cross-origin request blocked.' });
     }
   }
